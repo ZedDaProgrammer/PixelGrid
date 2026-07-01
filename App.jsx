@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
 
 export default function App() {
-    const [activeColor, setActiveColor] = useState('black');
+    const [activeColor, setActiveColor] = useState('red');
+    const [pixels, setPixels] = useState(Array(256).fill('white'));
     const colors = ['red', 'blue', 'green', 'black'];
+    const updatePixelColor = (index) => {
+        const updatePixels = [...pixels];
+        updatePixels[index] = activeColor;
+        setPixels(updatePixels)
+    }
+
     return (
         <div>
             <h1>Pixel Art Canvas</h1>
@@ -24,6 +31,32 @@ export default function App() {
                 ))}
             </div>
             <p>Current Brush: <strong style={{ color: activeColor }}>{activeColor}</strong></p>
+
+            <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(16, 20px)',
+                gridTemplateRows: 'repeat(16, 20px)',
+                gap: '1px',
+                width: 'fit-content',
+                backgroundColor: ' #ccc',
+                margin: '20px auto',
+                border: '2px solid #333',
+            }}>
+                {pixels.map((pixelColor, index) => (
+                    <div key={index}
+                        onClick={() => updatePixelColor(index)}
+                        style={{
+                            width: '20px',
+                            height: '20px',
+                            backgroundColor: pixelColor,
+                            cursor: 'pointer',
+                        }} />
+                ))}
+
+            </div>
+
         </div>
+
+
     );
 }
